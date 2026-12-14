@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Track order",
-  description: "Track the status of your Individual order.",
+  description: "The online shop is paused. Everything is made to order.",
   robots: { index: false },
 };
 

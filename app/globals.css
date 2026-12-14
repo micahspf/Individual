@@ -9,6 +9,10 @@
   --muted: #a1a1aa;
   --pink: #ff2d8a;
   --pink-soft: #ff7ab8;
+  /* Pink behind white text. #ff2d8a gives white only 3.50:1; this is 4.64:1
+     (WCAG AA). The hover goes darker, not lighter, so it never drops below. */
+  --pink-button: #e0186f;
+  --pink-button-hover: #c81462;
   --orange: #ff8c42;
   --yellow: #ffe14a;
   --yellow-soft: #fff08a;
@@ -128,15 +132,24 @@ h1 {
 
 .btn-pill-pink {
   border-radius: 999px;
-  background: #ff2d8a;
+  background: var(--pink-button);
   color: #fff;
   font-weight: 600;
   box-shadow: 0 0 24px rgba(255, 45, 138, 0.4);
   transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
 }
 .btn-pill-pink:hover {
-  background: #ff4da0;
+  background: var(--pink-button-hover);
   box-shadow: 0 0 32px rgba(255, 45, 138, 0.5);
+}
+
+/* Literal-hex pink fills elsewhere carry white text too; route them to the token. */
+.bg-\[\#ff2d8a\],
+.hover\:bg-\[\#ff2d8a\]:hover {
+  background-color: var(--pink-button);
+}
+.hover\:bg-\[\#ff4da0\]:hover {
+  background-color: var(--pink-button-hover);
 }
 
 .btn-pill-yellow {
@@ -295,6 +308,18 @@ h1 {
     drop-shadow(0 0 40px rgba(255, 225, 74, 0.14));
 }
 
+/* Phones: the header already shows the wordmark, so the hero copy is smaller
+   and the h1 and buttons sit higher on the first screen. */
+@media (max-width: 639px) {
+  .brand-logo--hero {
+    max-width: 14rem;
+    padding: 0.5rem 1rem 0.25rem;
+  }
+  .brand-logo--hero .brand-logo__img {
+    height: 2.75rem;
+  }
+}
+
 @media (min-width: 640px) {
   .brand-logo--hero {
     max-width: 36rem;
@@ -442,4 +467,46 @@ h1 {
 [data-theme="light"] svg circle[fill="white"],
 [data-theme="light"] svg path[fill="white"] {
   fill: #8f8fa8;
+}
+
+/* Skip link: off-screen until focused, then pinned top-left above the header. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #111;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Room for the sticky call bar (components/ui/MobileCallBar.tsx) so it never
+   sits over the last lines of the footer. Phones only — it is hidden from md. */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Visitors who ask for less motion get no animations, transitions or smooth
+   scrolling. Durations are shortened rather than removed so end-state
+   listeners still fire. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

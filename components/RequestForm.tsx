@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 
+const INPUT_CLASS =
+  'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-pink-500/50 focus:outline-none';
+
 type RequestType = 'product' | 'ai' | 'unsure';
 
 const REQUEST_TYPES: { value: RequestType; label: string }[] = [
@@ -20,6 +23,11 @@ const PLACEHOLDERS: Record<RequestType, string> = {
 export default function RequestForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  /** Honeypot: hidden from people, filled by bots. */
+  const [website, setWebsite] = useState('');
+  /** When the form first rendered — the API ignores sends under ~2 seconds. */
+  const [renderedAt] = useState(() => Date.now());
   const [message, setMessage] = useState('');
   const [requestType, setRequestType] = useState<RequestType>('product');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -33,7 +41,16 @@ export default function RequestForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email || !message) return;
+    if (!email.trim() && !phone.trim()) {
+      setError('Add an email or a phone number so we can reply.');
+      setStatus('error');
+      return;
+    }
+    if (!message.trim()) {
+      setError('Tell us what you need.');
+      setStatus('error');
+      return;
+    }
     setStatus('sending');
     setError('');
     setFallback(null);
@@ -42,7 +59,15 @@ export default function RequestForm() {
       const res = await fetch('/api/request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message, requestType }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          message,
+          requestType,
+          company_website: website,
+          rendered_at: renderedAt,
+        }),
       });
 
       if (!res.ok) {
@@ -57,6 +82,7 @@ export default function RequestForm() {
       setStatus('sent');
       setName('');
       setEmail('');
+      setPhone('');
       setMessage('');
     } catch {
       setError('Could not reach the server. Please check your connection and try again.');
@@ -85,7 +111,7 @@ export default function RequestForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="relative space-y-4">
       <fieldset>
         <legend className="mb-1.5 block text-sm text-zinc-400">What is this for?</legend>
         <div className="flex flex-wrap gap-2">
@@ -117,21 +143,55 @@ export default function RequestForm() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-pink-500/50 focus:outline-none"
-          placeholder="Micah"
+          placeholder="Your name"
         />
       </div>
       <div>
         <label className="mb-1.5 block text-sm text-zinc-400" htmlFor="rf-email">
-          Email *
+          Email
         </label>
         <input
           id="rf-email"
           type="email"
-          required
+          autoComplete="email"
+          aria-describedby="rf-contact-hint rf-error"
+          aria-invalid={status === 'error' && !email.trim() && !phone.trim()}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-pink-500/50 focus:outline-none"
           placeholder="you@email.com"
+        />
+      </div>
+      <div>
+        <label className="mb-1.5 block text-sm text-zinc-400" htmlFor="rf-phone">
+          Phone (we&apos;ll call or text back)
+        </label>
+        <input
+          id="rf-phone"
+          type="tel"
+          autoComplete="tel"
+          aria-describedby="rf-contact-hint rf-error"
+          aria-invalid={status === 'error' && !email.trim() && !phone.trim()}
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          className={INPUT_CLASS}
+          placeholder="256-555-0123"
+        />
+        <p id="rf-contact-hint" className="mt-1.5 text-xs text-zinc-500">
+          Email or phone, whichever you prefer. One is enough.
+        </p>
+      </div>
+      {/* Honeypot: off-screen and skipped by keyboard and autofill. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="rf-company-website">Company website</label>
+        <input
+          id="rf-company-website"
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
         />
       </div>
       <div>
@@ -141,6 +201,7 @@ export default function RequestForm() {
         <textarea
           id="rf-message"
           required
+          aria-describedby="rf-error"
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -149,11 +210,10 @@ export default function RequestForm() {
         />
       </div>
 
-      {status === 'error' && error && !fallback && (
-        <p role="alert" className="text-sm text-pink-300">
-          {error}
-        </p>
-      )}
+      {/* Always rendered so screen readers announce errors as they appear. */}
+      <p id="rf-error" aria-live="assertive" className="text-sm text-pink-300 empty:hidden">
+        {status === 'error' && error && !fallback ? error : ''}
+      </p>
 
       {status === 'error' && fallback && (
         <div
@@ -194,6 +254,9 @@ export default function RequestForm() {
       >
         {status === 'sending' ? 'Sending…' : 'Request quote'}
       </button>
+      <p className="text-center text-xs text-zinc-500">
+        Micah or Emma replies within one business day.
+      </p>
     </form>
   );
 }

@@ -24,7 +24,27 @@ type Body = {
   items: CheckoutItem[];
 };
 
-export async function POST(req: NextRequest) {
+/**
+ * The online shop is paused, so this route refuses every request.
+ *
+ * The old handler below trusted the price the browser sent, so anyone could
+ * pay any amount. Before the shop reopens it must look each item's price up
+ * server-side from lib/data/products.ts by id, and ignore the client's price.
+ */
+export async function POST() {
+  return NextResponse.json(
+    {
+      error:
+        "The online shop is paused. Everything is made to order. Call 256-590-6534.",
+      paused: true,
+    },
+    { status: 503 }
+  );
+}
+
+// Kept for reference only. Not exported, so Next.js never routes to it.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+async function legacyCheckout(req: NextRequest) {
   try {
     if (!stripeEnabled()) {
       return NextResponse.json(

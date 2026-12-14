@@ -7,6 +7,7 @@ import "./globals.css";
 import Header from "@/components/ui/Header";
 import BrandLogo from "@/components/ui/BrandLogo";
 import EmailCapture from "@/components/ui/EmailCapture";
+import MobileCallBar from "@/components/ui/MobileCallBar";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -102,6 +103,9 @@ export default function RootLayout({
         />
       </head>
       <body className={`${atkinson.className} min-h-screen text-zinc-100 antialiased`}>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Suspense
           fallback={
             <div className="h-16 border-b border-white/10 bg-[#0a0a12]/85" aria-hidden />
@@ -109,7 +113,12 @@ export default function RootLayout({
         >
           <Header />
         </Suspense>
-        {children}
+        {/* Skip-link target. Pages render their own <main>, so the id sits on a
+            wrapper here and works on every route. */}
+        <div id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </div>
+        <MobileCallBar />
         <SpeedInsights />
         <Analytics />
         <footer className="mt-20 border-t border-white/10">
@@ -121,45 +130,45 @@ export default function RootLayout({
               <p className="leading-relaxed text-zinc-400">
                 Individual · Made to order in Cullman, Alabama.
               </p>
-              <p className="mt-3 space-y-1 leading-relaxed">
+              <div className="mt-3 space-y-1 leading-relaxed">
                 <a
                   href="tel:+12565906534"
-                  className="block font-medium text-zinc-200 hover:text-pink-300"
+                  className="flex min-h-11 items-center font-medium text-zinc-200 hover:text-pink-300 md:block md:min-h-0"
                 >
                   256-590-6534
                 </a>
                 <a
                   href="mailto:madebyindividual@gmail.com"
-                  className="block text-zinc-400 hover:text-pink-300"
+                  className="flex min-h-11 items-center break-words text-zinc-400 hover:text-pink-300 md:block md:min-h-0"
                 >
                   madebyindividual@gmail.com
                 </a>
-              </p>
+              </div>
             </div>
             <div>
-              <div className="mb-3 font-medium text-zinc-200">Work</div>
+              <div className="mb-3 font-medium text-zinc-200">Portfolio</div>
               {/* Category filters removed while the shop is paused — they all
                   landed on the same coming-soon page. */}
-              <ul className="space-y-2 text-zinc-400">
+              <ul className="space-y-1 text-zinc-400 md:space-y-2">
                 <li>
-                  <Link href="/shop" className="hover:text-pink-300">
-                    Past work
+                  <Link href="/shop" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
+                    Portfolio
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#request" className="hover:text-pink-300">
+                  <Link href="/#request" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     Request a commission
                   </Link>
                 </li>
                 <li>
-                  <Link href="/ai" className="hover:text-pink-300">
+                  <Link href="/ai" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     AI systems
                   </Link>
                 </li>
                 <li>
                   <a
                     href="/what-ai-can-do-for-your-local-business.pdf"
-                    className="hover:text-pink-300"
+                    className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0"
                     download
                   >
                     Free AI guide (PDF)
@@ -169,44 +178,44 @@ export default function RootLayout({
             </div>
             <div>
               <div className="mb-3 font-medium text-zinc-200">Info</div>
-              <ul className="space-y-2 text-zinc-400">
+              <ul className="space-y-1 text-zinc-400 md:space-y-2">
                 <li>
-                  <Link href="/ai" className="hover:text-pink-300">
+                  <Link href="/ai" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     AI services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about" className="hover:text-pink-300">
+                  <Link href="/about" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-pink-300">
+                  <Link href="/contact" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     Contact
                   </Link>
                 </li>
                 <li>
-                  <Link href="/faq" className="hover:text-pink-300">
+                  <Link href="/faq" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     FAQ
                   </Link>
                 </li>
                 <li>
-                  <Link href="/shipping" className="hover:text-pink-300">
+                  <Link href="/shipping" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     Shipping
                   </Link>
                 </li>
                 <li>
-                  <Link href="/returns" className="hover:text-pink-300">
+                  <Link href="/returns" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     Returns
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy" className="hover:text-pink-300">
+                  <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     Privacy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms" className="hover:text-pink-300">
+                  <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     Terms
                   </Link>
                 </li>
@@ -221,13 +230,13 @@ export default function RootLayout({
               </Suspense>
             </div>
           </div>
-          <div className="border-t border-white/10 py-6 text-center text-xs text-zinc-500">
+          <div className="border-t border-white/10 py-6 text-center text-[13px] text-zinc-500">
             © {new Date().getFullYear()} Individual · Cullman, AL ·{" "}
-            <Link href="/privacy" className="hover:text-pink-300">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
               Privacy
             </Link>{" "}
             ·{" "}
-            <Link href="/terms" className="hover:text-pink-300">
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
               Terms
             </Link>
           </div>
