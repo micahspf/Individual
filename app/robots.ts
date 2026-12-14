@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/account", "/checkout", "/orders/track", "/api/"],
+      disallow: ["/account", "/checkout", "/orders/", "/rewards", "/api/"],
     },
     sitemap: "https://www.madebyindividual.com/sitemap.xml",
   };

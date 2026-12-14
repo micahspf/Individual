@@ -5,30 +5,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.madebyindividual.com";
   const now = new Date();
 
-  const staticRoutes = [
-    "",
-    "/shop",
-    "/ai",
-    "/about",
-    "/contact",
-    "/faq",
-    "/shipping",
-    "/returns",
-    "/privacy",
-    "/terms",
-  ].map((path) => ({
+  // Live pages only. Shipping, returns, checkout, order tracking, rewards and
+  // accounts are dead while the shop is paused, so they stay out.
+  const staticRoutes: { path: string; priority: number }[] = [
+    { path: "", priority: 1 },
+    { path: "/ai", priority: 0.9 },
+    { path: "/contact", priority: 0.8 },
+    { path: "/about", priority: 0.7 },
+    { path: "/faq", priority: 0.6 },
+    // Portfolio, not for sale — low priority
+    { path: "/shop", priority: 0.3 },
+    { path: "/privacy", priority: 0.1 },
+    { path: "/terms", priority: 0.1 },
+  ];
+
+  const pages = staticRoutes.map(({ path, priority }) => ({
     url: `${base}${path}`,
     lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: path === "" || path === "/shop" ? 1 : path === "/ai" ? 0.9 : 0.7,
+    changeFrequency: "monthly" as const,
+    priority,
   }));
 
   const productRoutes = shopProducts.map((p) => ({
     url: `${base}/shop/${p.slug}`,
     lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
+    changeFrequency: "yearly" as const,
+    priority: 0.3,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  return [...pages, ...productRoutes];
 }

@@ -3,9 +3,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   // Root layout applies the "%s · Individual" template
-  title: "About",
+  title: { absolute: "About Individual | Engraving, 3D printing and AI in Cullman, AL" },
   description:
-    "Individual is a two-person workshop in Cullman, Alabama — founded by Micah and Emma. Personalized goods made to order for neighbors and local businesses, with quotes and honest timelines before anything is made.",
+    "Micah and Emma run Individual in Cullman, AL: custom laser engraving and 3D printing, and AI systems that answer missed calls. Call 256-590-6534.",
   alternates: { canonical: "https://www.madebyindividual.com/about" },
 };
 
@@ -15,23 +15,46 @@ export default function AboutPage() {
     "@type": "LocalBusiness",
     name: "Individual",
     description:
-      "Individual — personalized goods made to order in Cullman, Alabama. A two-person workshop serving Cullman County neighbors and local businesses.",
+      "Custom laser engraving and 3D printing, and AI systems that answer missed calls. A two-person workshop in Cullman, Alabama.",
     url: "https://www.madebyindividual.com",
     email: "madebyindividual@gmail.com",
+    telephone: "+1-256-590-6534",
     founder: [
       { "@type": "Person", name: "Micah" },
       { "@type": "Person", name: "Emma" },
     ],
-    // [FOUNDER: add telephone when public]
-    // telephone: "+1-...",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Cullman",
       addressRegion: "AL",
       addressCountry: "US",
     },
-    areaServed: "Cullman County, Alabama",
+    areaServed: [
+      { "@type": "City", name: "Cullman, AL" },
+      { "@type": "AdministrativeArea", name: "Cullman County, Alabama" },
+    ],
     priceRange: "$$",
+    serviceType: ["Custom laser engraving", "3D printing", "AI systems for local businesses"],
+    // Engraving is quoted per commission, so it carries no price here
+    makesOffer: [
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Custom laser engraving and 3D printing" },
+      },
+      ...[
+        ["One task, one time", "75"],
+        ["Essentials", "150"],
+        ["Starter", "300"],
+        ["Growth", "700"],
+        ["Full Custom", "1250"],
+      ].map(([name, price]) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: `AI system: ${name}` },
+        price,
+        priceCurrency: "USD",
+        url: "https://www.madebyindividual.com/ai",
+      })),
+    ],
   };
 
   return (
@@ -202,6 +225,10 @@ export default function AboutPage() {
           — Micah &amp; Emma
           <br />
           Founders, Individual
+          <br />
+          <a href="tel:+12565906534" className="text-zinc-300 hover:text-zinc-100">
+            256-590-6534
+          </a>
           <br />
           Cullman, Alabama
         </p>

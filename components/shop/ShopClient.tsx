@@ -156,10 +156,10 @@ export default function ShopClient({ initialCat, initialQ }: ShopClientProps) {
           <span className="text-xs text-zinc-500 uppercase tracking-wider mr-2">Price</span>
           {[
             { id: 'all', label: 'Any' },
-            { id: '0-20', label: 'Under $20' },
-            { id: '20-35', label: '$20–$35' },
-            { id: '35-50', label: '$35–$50' },
-            { id: '50+', label: '$50+' },
+            { id: '0-20', label: 'Under 20' },
+            { id: '20-35', label: '20–35' },
+            { id: '35-50', label: '35–50' },
+            { id: '50+', label: '50+' },
           ].map((r) => (
             <button
               key={r.id}

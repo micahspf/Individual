@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BrandLogo from "@/components/ui/BrandLogo";
+import { BOOKING_URL } from "@/lib/booking";
 
 export const metadata: Metadata = {
   // Root layout applies the "%s · Individual" template
@@ -158,7 +159,10 @@ export default function AIPage() {
         addressCountry: "US",
       },
     },
-    areaServed: "Cullman County, Alabama",
+    areaServed: [
+      { "@type": "City", name: "Cullman, AL" },
+      { "@type": "AdministrativeArea", name: "Cullman County, Alabama" },
+    ],
     url: "https://www.madebyindividual.com/ai",
   };
 
@@ -172,37 +176,44 @@ export default function AIPage() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-white/10">
         <div className="relative mx-auto max-w-4xl px-6 pb-16 pt-14 text-center lg:pb-20 lg:pt-20">
-          <div className="mb-6 flex justify-center">
+          {/* Smaller logo on phones so the headline and buttons sit in the first screen */}
+          <div className="mb-4 flex justify-center sm:hidden">
+            <BrandLogo size="md" link={false} />
+          </div>
+          <div className="mb-6 hidden justify-center sm:flex">
             <BrandLogo size="lg" link={false} hero priority />
           </div>
           <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#ff7ab8] sm:text-xs">
             AI Services · Cullman, Alabama
           </p>
           <h1 className="font-display mx-auto max-w-2xl text-4xl font-medium leading-[1.12] tracking-tight text-zinc-50 sm:text-5xl">
-            Individual also offers AI services.
+            Stop losing the calls you miss, day or night.
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Most people get offered the same two things: enterprise software priced for a
-            company ten times their size, or a generic tool that almost fits. Neither is built
-            for how you actually work — whether that is a business with six trucks or just you
-            and a task you keep redoing.
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            Missed callers get a text back, and their name and need reach your phone. From{" "}
+            <span className="font-display text-zinc-50">150</span> a month, or a{" "}
+            <span className="font-display text-zinc-50">75</span> one-off fix. Set up in
+            Cullman.
           </p>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-zinc-400">
-            This is the other option. Automations, internal tools, and AI agents specified
-            around your workflow and built one at a time. You get a clear quote and a timeline
-            before anything is built. No seats, no bloat, no platform to migrate onto.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link href="/#request" className="btn-pill-pink px-7 py-3.5 text-sm">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="tel:+12565906534" className="btn-pill-pink px-7 py-3.5 text-sm">
+              Call 256-590-6534
+            </a>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-pill-yellow px-7 py-3.5 text-sm"
+            >
+              Book a 15-minute call
+            </a>
+          </div>
+          <p className="mt-5 text-sm text-zinc-400">
+            Rather write it down?{" "}
+            <Link href="/#request" className="underline underline-offset-4 hover:text-pink-300">
               Request a quote
             </Link>
-            <Link
-              href="#capabilities"
-              className="rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-medium text-zinc-100 transition hover:border-[#ffe14a]/40 hover:bg-[#ffe14a]/10"
-            >
-              What AI can do
-            </Link>
-          </div>
+          </p>
         </div>
       </section>
 
@@ -234,9 +245,9 @@ export default function AIPage() {
           </ul>
           <p className="mt-8 border-t border-white/10 pt-6 text-sm leading-relaxed text-zinc-400">
             One-off automations start at{" "}
-            <span className="font-medium text-yellow-300">75</span>. Systems that run every
+            <span className="font-display font-medium text-yellow-300">75</span>. Systems that run every
             day are{" "}
-            <span className="font-medium text-yellow-300">150–1,250 a month</span>{" "}
+            <span className="font-display font-medium text-yellow-300">150–1,250 a month</span>{" "}
             depending on how much is running. You approve the price and timeline before any
             work starts.
           </p>
@@ -292,7 +303,7 @@ export default function AIPage() {
                 <div className="mb-4 text-xs font-medium tracking-[0.18em] text-pink-400">
                   {s.n}
                 </div>
-                <div className="font-display mb-2 text-xl font-medium text-zinc-50">{s.t}</div>
+                <h3 className="font-display mb-2 text-xl font-medium text-zinc-50">{s.t}</h3>
                 <p className="text-sm leading-relaxed text-zinc-400">{s.d}</p>
               </div>
             ))}
@@ -321,9 +332,9 @@ export default function AIPage() {
                 className={`flex flex-col p-7 ${p.featured ? "glass-pink" : "glass-strong"}`}
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <div className="font-display text-xl font-medium text-zinc-50">
+                  <h3 className="font-display text-xl font-medium text-zinc-50">
                     {p.name}
-                  </div>
+                  </h3>
                   {p.featured && (
                     <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-pink-400">
                       Most chosen
@@ -349,7 +360,7 @@ export default function AIPage() {
           </div>
 
           <p className="mt-8 max-w-2xl text-sm leading-relaxed text-zinc-400">
-            <span className="font-medium text-yellow-300">Setup: 250–500 one time</span>,
+            <span className="font-display font-medium text-yellow-300">Setup: 250–500 one time</span>,
             quoted before anything is built. Month to month — no contract, no seat counts.
             Every plan is built for one business. Nothing is shared between clients, and
             nothing is a template with your logo on it.
@@ -372,9 +383,9 @@ export default function AIPage() {
               {smallOptions.map((o) => (
                 <div key={o.name} className="glass p-7">
                   <div className="flex items-baseline justify-between gap-3">
-                    <div className="font-display text-xl font-medium text-zinc-50">
+                    <h4 className="font-display text-xl font-medium text-zinc-50">
                       {o.name}
-                    </div>
+                    </h4>
                     <div className="flex items-baseline gap-1 whitespace-nowrap">
                       <span className="font-display text-xl font-semibold tracking-tight text-yellow-300">
                         {o.price}

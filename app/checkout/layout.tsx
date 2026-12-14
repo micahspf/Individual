@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Secure checkout for made-to-order goods from Individual.",
+  description: "The online shop is paused. Everything is made to order.",
   robots: { index: false },
 };
 

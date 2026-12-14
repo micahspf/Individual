@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: { absolute: "Contact Individual | Engraving, 3D printing and AI in Cullman, AL" },
   description:
-    "Get in touch with Individual — email, location, commission requests, and response times. Cullman, Alabama.",
+    "Call 256-590-6534 or book a 15-minute call. Custom laser engraving, 3D printing and AI systems that answer missed calls, made in Cullman, AL.",
+  alternates: { canonical: "https://www.madebyindividual.com/contact" },
 };
 
 import Link from "next/link";

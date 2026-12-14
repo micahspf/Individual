@@ -31,7 +31,31 @@ const localBusiness = {
     addressRegion: "AL",
     addressCountry: "US",
   },
-  areaServed: "Cullman County, Alabama",
+  areaServed: [
+    { "@type": "City", name: "Cullman, AL" },
+    { "@type": "AdministrativeArea", name: "Cullman County, Alabama" },
+  ],
+  serviceType: ["Custom laser engraving", "3D printing", "AI systems for local businesses"],
+  // Engraving is quoted per commission, so it carries no price here
+  makesOffer: [
+    {
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: "Custom laser engraving and 3D printing" },
+    },
+    ...[
+      ["One task, one time", "75"],
+      ["Essentials", "150"],
+      ["Starter", "300"],
+      ["Growth", "700"],
+      ["Full Custom", "1250"],
+    ].map(([name, price]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: `AI system: ${name}` },
+      price,
+      priceCurrency: "USD",
+      url: "https://www.madebyindividual.com/ai",
+    })),
+  ],
   knowsAbout: ["Laser engraving", "3D printing", "AI automation"],
 };
 
@@ -46,16 +70,38 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         <HeroDecor />
 
-        <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-12 lg:pb-24 lg:pt-20">
+        <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-6 sm:pt-12 lg:pb-24 lg:pt-20">
           <div className="flex flex-col items-center text-center">
             <BrandLogo size="lg" link={false} hero priority />
-            <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.22em] text-[#ff7ab8] sm:text-xs">
+            <p className="mt-1 text-[13px] font-medium uppercase tracking-[0.22em] text-[#ff7ab8]">
               Individual · Cullman, Alabama
             </p>
-            <h1 className="font-display mt-6 max-w-2xl text-4xl font-medium leading-[1.12] tracking-tight text-zinc-50 sm:text-5xl">
+            <h1 className="font-display mt-4 max-w-2xl sm:mt-6 text-4xl font-medium leading-[1.12] tracking-tight text-zinc-50 sm:text-5xl">
               Individually here for you.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            <p className="mt-4 max-w-xl text-lg font-medium leading-snug text-zinc-100 sm:text-xl">
+              Custom laser engraving and 3D printing, and AI systems that answer your
+              missed calls. Made in Cullman.
+            </p>
+            <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <a
+                href="tel:+12565906534"
+                className="btn-pill-pink flex min-h-12 items-center justify-center px-6 text-base"
+              >
+                Call 256-590-6534
+              </a>
+              {BOOKING_URL && (
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-pill-yellow flex min-h-12 items-center justify-center px-6 text-base"
+                >
+                  Book a 15-minute call
+                </a>
+              )}
+            </div>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
               A tumbler with a name on it, or a system that answers your phone at 7&nbsp;p.m.
               Nothing here comes off a shelf, and nothing gets built before you have seen
               the price.
@@ -68,7 +114,7 @@ export default function HomePage() {
               href="/#request"
               className="glass-pink group flex flex-col p-7 transition hover:border-pink-500/50 sm:p-8"
             >
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-pink-300">
+              <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-pink-300">
                 Custom made pieces
               </p>
               <h2 className="font-display mt-3 text-2xl font-medium leading-snug text-zinc-50 sm:text-3xl">
@@ -106,7 +152,7 @@ export default function HomePage() {
               href="/ai"
               className="glass-yellow group flex flex-col p-7 transition hover:border-[#ffe14a]/50 sm:p-8"
             >
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#ffe14a]">
+              <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-[#ffe14a]">
                 AI systems for business or personal
               </p>
               <h2 className="font-display mt-3 text-2xl font-medium leading-snug text-zinc-50 sm:text-3xl">
@@ -129,7 +175,7 @@ export default function HomePage() {
                 <span className="font-display text-2xl font-semibold tracking-tight text-zinc-50">
                   From 150
                 </span>
-                <span className="text-sm text-zinc-400">/ month · or 75 one-off</span>
+                <span className="text-[15px] text-zinc-400">/ month · or 75 one-off</span>
               </div>
               <span className="mt-4 inline-block text-sm font-medium text-[#ffe14a] transition group-hover:text-[#fff08a]">
                 See what it does →
@@ -151,7 +197,7 @@ export default function HomePage() {
 
       {/* What we can make — capability list, since nothing is purchasable yet */}
       <section className="relative mx-auto max-w-7xl px-6 py-16">
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
+        <p className="mb-3 text-[13px] font-medium uppercase tracking-[0.2em] text-zinc-400">
           Custom manufacturing
         </p>
         <h2 className="font-display text-3xl font-medium tracking-tight text-zinc-50 sm:text-4xl">
@@ -237,7 +283,7 @@ export default function HomePage() {
               href="/shop"
               className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-zinc-100 transition hover:border-pink-500/40"
             >
-              See past work
+              See the portfolio
             </Link>
           </div>
         </div>
@@ -246,7 +292,7 @@ export default function HomePage() {
       {/* How it works */}
       <section id="how" className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-20">
-          <p className="mb-3 text-center text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
+          <p className="mb-3 text-center text-[13px] font-medium uppercase tracking-[0.2em] text-zinc-400">
             Process
           </p>
           <h2 className="font-display mb-12 text-center text-3xl font-medium tracking-tight sm:text-4xl">
@@ -257,21 +303,21 @@ export default function HomePage() {
               {
                 n: "01",
                 t: "Specify",
-                d: "Choose from the catalog or send a commission brief with size, material, and finish.",
+                d: "Tell us what you want made: size, material, and finish. A photo or sketch helps.",
               },
               {
                 n: "02",
                 t: "Quote",
-                d: "You receive a clear price and lead time before any material is committed.",
+                d: "We quote it. You get a price and lead time before any material is used.",
               },
               {
                 n: "03",
                 t: "Manufacture",
-                d: "Your piece is produced to order — finished, checked, and shipped or held for pickup.",
+                d: "We make it, check it, and ship it or hold it for pickup.",
               },
             ].map((s) => (
               <div key={s.n} className="glass p-7">
-                <div className="mb-4 text-xs font-medium tracking-[0.18em] text-pink-400">{s.n}</div>
+                <div className="mb-4 text-[13px] font-medium tracking-[0.18em] text-pink-400">{s.n}</div>
                 <div className="font-display mb-2 text-xl font-medium text-zinc-50">{s.t}</div>
                 <p className="text-sm leading-relaxed text-zinc-400">{s.d}</p>
               </div>
@@ -286,11 +332,11 @@ export default function HomePage() {
           <div className="glass-strong p-8 sm:p-12 lg:p-14">
             <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
               <div>
-                <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[#ff7ab8]">
+                <p className="mb-3 text-[13px] font-medium uppercase tracking-[0.2em] text-[#ff7ab8]">
                   AI systems for business or personal
                 </p>
                 <h2 className="font-display max-w-xl text-3xl font-medium leading-[1.15] tracking-tight text-zinc-50 sm:text-4xl">
-                  The call you miss at 6&nbsp;p.m. is the customer somebody else keeps.
+                  From 150 a month, month to month.
                 </h2>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
                   Everybody has work that never gets done because nobody was free to do it —
@@ -299,25 +345,33 @@ export default function HomePage() {
                   same thing works for one person with a task that keeps eating their evenings.
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-white/10 pt-6">
-                  <span className="font-display text-3xl font-semibold tracking-tight text-zinc-50">
-                    From 150
-                  </span>
-                  <span className="text-sm text-zinc-400">
-                    / month · or a single task from 75
-                  </span>
-                </div>
+                <p className="mt-6 border-t border-white/10 pt-6 text-base text-zinc-300">
+                  Or a single task from 75.
+                </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href="/ai" className="btn-pill-pink px-6 py-3 text-sm">
-                    See what it does
-                  </Link>
+                  {BOOKING_URL && (
+                    <a
+                      href={BOOKING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-pill-yellow flex min-h-11 items-center px-6 text-sm"
+                    >
+                      Book a 15-minute call
+                    </a>
+                  )}
                   <a
                     href="tel:+12565906534"
-                    className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-zinc-100 transition hover:border-[#ffe14a]/40 hover:bg-[#ffe14a]/10"
+                    className="btn-pill-pink flex min-h-11 items-center px-6 text-sm"
                   >
                     Call 256-590-6534
                   </a>
+                  <Link
+                    href="/ai"
+                    className="flex min-h-11 items-center rounded-full border border-white/15 bg-white/5 px-6 text-sm font-medium text-zinc-100 transition hover:border-[#ffe14a]/40 hover:bg-[#ffe14a]/10"
+                  >
+                    See what it does
+                  </Link>
                 </div>
                 <p className="mt-4 text-sm text-zinc-500">
                   Fifteen minutes about one task, not a sales call.
@@ -326,7 +380,7 @@ export default function HomePage() {
 
               <div className="flex flex-col justify-between gap-6">
                 <div>
-                  <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
+                  <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.16em] text-zinc-500">
                     Common starting points
                   </p>
                   <ul className="space-y-2.5">
@@ -349,7 +403,7 @@ export default function HomePage() {
                   className="glass-yellow group block p-6 transition hover:border-[#ffe14a]/40"
                   download
                 >
-                  <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#ffe14a]">
+                  <p className="mb-2 text-[13px] font-medium uppercase tracking-[0.18em] text-[#ffe14a]">
                     Free download · PDF
                   </p>
                   <p className="font-display text-lg font-medium leading-snug text-zinc-50">
@@ -374,7 +428,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-5xl px-6 py-20 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-14">
             <div>
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-yellow-300">
+              <p className="mb-3 text-[13px] font-medium uppercase tracking-[0.2em] text-yellow-300">
                 Commission or AI project
               </p>
               <h2 className="font-display text-3xl font-medium leading-[1.15] tracking-tight text-zinc-50 sm:text-4xl">

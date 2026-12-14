@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Rewards",
   description:
-    "Individual Tokens and rewards — returning after real orders. For now, the made-to-order catalog ships from Cullman, Alabama.",
+    "Individual Tokens and rewards are paused. Everything is made to order in Cullman, Alabama.",
+  robots: { index: false },
 };
 
 import Link from "next/link";
+import { BOOKING_URL } from "@/lib/booking";
 
 /**
  * Rewards UI paused until balances persist in a real database.
@@ -25,19 +27,24 @@ export default function RewardsPage() {
         <p className="mx-auto mt-4 max-w-md text-zinc-400 leading-relaxed">
           Individual Tokens, daily check-ins, and exclusives will return when they
           sit on a durable database — not memory that vanishes on every deploy.
-          For now we ship the catalog: made-to-order goods from a two-person workshop in Cullman, Alabama.
+          For now everything is made to order by two people in Cullman, Alabama.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/shop" className="btn-pill-pink px-7 py-3 text-sm">
-            Browse catalog →
-          </Link>
-          <Link
-            href="/#request"
-            className="rounded-full border border-white/15 bg-white/5 px-7 py-3 text-sm font-medium transition hover:border-pink-500/40"
+          <a href="tel:+12565906534" className="btn-pill-pink px-7 py-3 text-sm">
+            Call 256-590-6534
+          </a>
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-pill-yellow px-7 py-3 text-sm"
           >
-            Request a commission
-          </Link>
+            Book a 15-minute call
+          </a>
         </div>
+        <p className="mt-5 text-sm text-zinc-400">
+          Or see the <Link href="/shop" className="underline underline-offset-4 hover:text-pink-300">portfolio</Link>.
+        </p>
       </div>
     </main>
   );
