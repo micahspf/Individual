@@ -33,7 +33,7 @@ export default function ShopPaused({ title }: { title: string }) {
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm">
           <Link href="/shop" className="text-zinc-400 underline hover:text-white">
-            See the portfolio
+            See examples
           </Link>
           <Link href="/#request" className="text-zinc-400 underline hover:text-white">
             Or send a request

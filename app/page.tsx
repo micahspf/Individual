@@ -283,7 +283,7 @@ export default function HomePage() {
               href="/shop"
               className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-zinc-100 transition hover:border-pink-500/40"
             >
-              See the portfolio
+              See examples
             </Link>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { shopProducts, type Product } from "@/lib/data/products";
 
 /**
- * Portfolio search, shared by the header suggestions and /shop?q= so the two
+ * Example search, shared by the header suggestions and /shop?q= so the two
  * never disagree about what matches.
  */
 
@@ -141,7 +141,7 @@ export function searchProducts(query: string): SearchResult {
   return { pieces: [], exact: true };
 }
 
-/** AI systems are the other half of the business but are not portfolio pieces. */
+/** AI systems are the other half of the business but are not example pieces. */
 export function isAiSearch(query: string): boolean {
   return /\b(ai|automations?|chat ?bots?|answering|missed calls?)\b/i.test(query);
 }
