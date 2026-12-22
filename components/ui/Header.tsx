@@ -127,7 +127,7 @@ export default function Header() {
           <nav className="flex flex-col px-4 py-3">
             {/* Search lives here on phones, keeping the header one row tall. */}
             <div className="mb-2">
-              <SearchBar />
+              <SearchBar onNavigate={() => setMenuOpen(false)} />
             </div>
             {NAV.map((item) => (
               <Link
