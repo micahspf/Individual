@@ -198,6 +198,9 @@ function PieceGrid({ pieces }: { pieces: Product[] }) {
         <Link
           key={p.id}
           href={`/shop/${p.slug}`}
+          // With 29 cards, prefetching adds ~120 requests per scroll for pages most
+          // visitors never open. Piece pages are static, so a click is still quick.
+          prefetch={false}
           className="glass group overflow-hidden transition hover:border-pink-500/35"
         >
           <div className="relative aspect-square overflow-hidden">
