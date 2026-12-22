@@ -1,25 +1,91 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { shopProducts } from "@/lib/data/products";
+import { shopProducts, type Product } from "@/lib/data/products";
+import { isAiSearch, MAX_QUERY_LENGTH, searchProducts } from "@/lib/search/products";
 import ProductImage from "@/components/shop/ProductImage";
 
 /**
  * The catalog is paused while everything runs as custom commissions. The
  * finished pieces stay online as portfolio work (see app/shop/[slug]), so this
- * page links into them — otherwise those 29 URLs would only be reachable from
- * search results. components/shop/ShopClient.tsx is kept for when the shop
- * returns.
+ * page lists all of them, and /shop?q= (the header search) lists the matches.
+ * components/shop/ShopClient.tsx is kept for when the shop returns.
  */
 
-export const metadata: Metadata = {
-  title: "Shop",
-  description:
-    "The Individual catalog is coming soon. Everything is currently made to order as a custom commission — quoted before anything is produced, in Cullman, Alabama.",
-  alternates: { canonical: "https://www.madebyindividual.com/shop" },
+type Props = {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export default function ShopPage() {
-  const examples = shopProducts.slice(0, 6);
+/** The search text, or "" when there is none. Capped because it is shown on the page. */
+async function readQuery(searchParams: Props["searchParams"]): Promise<string> {
+  const { q } = await searchParams;
+  const text = ((Array.isArray(q) ? q[0] : q) ?? "").trim();
+  return Array.from(text).slice(0, MAX_QUERY_LENGTH).join("");
+}
+
+function describeSearch(query: string) {
+  const { pieces, exact } = searchProducts(query);
+  const ai = isAiSearch(query);
+
+  if (ai && (pieces.length === 0 || !exact)) {
+    return {
+      pieces: [],
+      ai,
+      heading: "Looking for AI systems?",
+      intro:
+        "This search only covers engraved and printed pieces. The AI systems, and what they cost, have their own page.",
+    };
+  }
+  if (pieces.length === 0) {
+    return {
+      pieces,
+      ai,
+      heading: `Nothing found for “${query}”`,
+      intro:
+        "That only means it isn’t in the examples here. Everything is made to order, so call or send the details and we’ll tell you if we can make it.",
+    };
+  }
+  if (!exact) {
+    return {
+      pieces,
+      ai,
+      heading: `No exact match for “${query}”`,
+      intro:
+        "These are the closest examples. Everything is made to order, so call or send the details and we’ll tell you if we can make yours.",
+    };
+  }
+  return {
+    pieces,
+    ai,
+    heading: `${pieces.length} ${pieces.length === 1 ? "piece" : "pieces"} for “${query}”`,
+    intro:
+      "Anything here can be made in your name, your wording, your material — priced per job.",
+  };
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const query = await readQuery(searchParams);
+  if (query) {
+    return {
+      // Different for every search, so screen readers announce the new result.
+      title: describeSearch(query).heading,
+      description: "Search engraved and 3D printed examples from Individual in Cullman, Alabama.",
+      // Search pages can hold any text a link puts in the URL — keep them out of
+      // Google, and drop the /shop canonical the layout would otherwise add.
+      robots: { index: false, follow: true },
+      alternates: { canonical: null },
+    };
+  }
+  return {
+    title: "Shop",
+    description:
+      "The Individual catalog is coming soon. Everything is currently made to order as a custom commission — quoted before anything is produced, in Cullman, Alabama.",
+    alternates: { canonical: "https://www.madebyindividual.com/shop" },
+  };
+}
+
+export default async function ShopPage({ searchParams }: Props) {
+  const query = await readQuery(searchParams);
+  if (query) return <SearchResults query={query} />;
 
   return (
     <main>
@@ -58,7 +124,7 @@ export default function ShopPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-16">
+      <section id="work" className="mx-auto max-w-7xl scroll-mt-16 px-6 py-16">
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
           Work we&rsquo;ve made
         </p>
@@ -70,31 +136,7 @@ export default function ShopPage() {
           your name, your wording, your material — priced per job.
         </p>
 
-        <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3">
-          {examples.map((p) => (
-            <Link
-              key={p.id}
-              href={`/shop/${p.slug}`}
-              className="glass group overflow-hidden transition hover:border-pink-500/35"
-            >
-              <div className="relative aspect-square overflow-hidden">
-                <ProductImage
-                  src={p.image}
-                  alt={p.name}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 50vw, 33vw"
-                />
-              </div>
-              <div className="p-4">
-                <div className="font-medium text-zinc-100 transition group-hover:text-pink-300">
-                  {p.name}
-                </div>
-                <div className="mt-1 text-sm text-zinc-400">{p.materials}</div>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <PieceGrid pieces={shopProducts} />
 
         <div className="mt-10 text-center">
           <Link href="/#request" className="btn-pill-yellow px-7 py-3.5 text-sm">
@@ -103,5 +145,77 @@ export default function ShopPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+function SearchResults({ query }: { query: string }) {
+  const { pieces, ai, heading, intro } = describeSearch(query);
+  const found = pieces.length > 0;
+
+  return (
+    <main>
+      <section className="mx-auto max-w-7xl px-6 py-14 lg:py-20">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
+          Search past work
+        </p>
+        <h1 className="font-display text-3xl font-medium tracking-tight text-zinc-50 [overflow-wrap:anywhere] sm:text-4xl">
+          {heading}
+        </h1>
+        <p className="mt-3 max-w-xl text-zinc-400">{intro}</p>
+
+        {found && <PieceGrid pieces={pieces} />}
+
+        <div className={`mt-10 flex flex-wrap gap-3 ${found ? "justify-center" : ""}`}>
+          <a href="tel:+12565906534" className="btn-pill-pink px-7 py-3.5 text-sm">
+            Call 256-590-6534
+          </a>
+          {ai ? (
+            <Link href="/ai" className="btn-pill-yellow px-7 py-3.5 text-sm">
+              See AI systems
+            </Link>
+          ) : (
+            <Link href="/#request" className="btn-pill-yellow px-7 py-3.5 text-sm">
+              Send the details
+            </Link>
+          )}
+          <Link
+            href="/shop#work"
+            className="rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-medium text-zinc-100 transition hover:border-[#ffe14a]/40 hover:bg-[#ffe14a]/10"
+          >
+            See all {shopProducts.length} pieces
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function PieceGrid({ pieces }: { pieces: Product[] }) {
+  return (
+    <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+      {pieces.map((p) => (
+        <Link
+          key={p.id}
+          href={`/shop/${p.slug}`}
+          className="glass group overflow-hidden transition hover:border-pink-500/35"
+        >
+          <div className="relative aspect-square overflow-hidden">
+            <ProductImage
+              src={p.image}
+              alt={p.name}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            />
+          </div>
+          <div className="p-4">
+            <div className="font-medium text-zinc-100 transition group-hover:text-pink-300">
+              {p.name}
+            </div>
+            <div className="mt-1 text-sm text-zinc-400">{p.materials}</div>
+          </div>
+        </Link>
+      ))}
+    </div>
   );
 }

@@ -6,27 +6,27 @@ const suggestions = [
   {
     trigger: 'drinkware',
     text: 'Pair drinkware with a monogram coaster set for a complete host gift',
-    href: '/shop?cat=home',
+    href: '/shop?q=coaster',
   },
   {
     trigger: 'home',
     text: 'Housewarming favorites: family name sign + engraved cutting board',
-    href: '/shop?q=cutting',
+    href: '/shop?q=housewarming',
   },
   {
     trigger: 'fidget',
     text: 'Build a custom squish with your choice of fill — or grab a sensory favor pack for events',
-    href: '/shop?cat=fidget-sensory',
+    href: '/shop?q=sensory',
   },
   {
     trigger: 'form',
     text: 'Event sets pair well with sensory favor packs and bag tags',
-    href: '/shop?cat=fidget-sensory',
+    href: '/shop?q=party+favors',
   },
   {
     trigger: 'default',
     text: 'Most gifts start with a personalized tumbler or family name sign',
-    href: '/shop?cat=drinkware',
+    href: '/shop#work',
   },
 ];
 
