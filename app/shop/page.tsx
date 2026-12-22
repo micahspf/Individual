@@ -6,7 +6,8 @@ import ProductImage from "@/components/shop/ProductImage";
 
 /**
  * The catalog is paused while everything runs as custom commissions. The
- * finished pieces stay online as portfolio work (see app/shop/[slug]), so this
+ * pieces stay online as examples of what can be made (see app/shop/[slug]) — not
+ * all of them have been, so nothing here may say or imply past work. This
  * page lists all of them, and /shop?q= (the header search) lists the matches.
  * components/shop/ShopClient.tsx is kept for when the shop returns.
  */
@@ -126,14 +127,14 @@ export default async function ShopPage({ searchParams }: Props) {
 
       <section id="work" className="mx-auto max-w-7xl scroll-mt-16 px-6 py-16">
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
-          Work we&rsquo;ve made
+          What we make
         </p>
         <h2 className="font-display text-3xl font-medium tracking-tight text-zinc-50 sm:text-4xl">
           Examples, not stock.
         </h2>
         <p className="mt-3 max-w-xl text-zinc-400">
-          Pieces produced for previous commissions. Anything here can be made again in
-          your name, your wording, your material — priced per job.
+          Ideas to start from. The pictures are sample drawings, not photos. Anything here
+          can be made in your name, your wording, your material — priced per job.
         </p>
 
         <PieceGrid pieces={shopProducts} />
@@ -156,7 +157,7 @@ function SearchResults({ query }: { query: string }) {
     <main>
       <section className="mx-auto max-w-7xl px-6 py-14 lg:py-20">
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
-          Search past work
+          Search examples
         </p>
         <h1 className="font-display text-3xl font-medium tracking-tight text-zinc-50 [overflow-wrap:anywhere] sm:text-4xl">
           {heading}

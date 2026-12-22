@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", priority: 0.8 },
     { path: "/about", priority: 0.7 },
     { path: "/faq", priority: 0.6 },
-    // Portfolio, not for sale — low priority
+    // Examples, not for sale — low priority
     { path: "/shop", priority: 0.3 },
     { path: "/privacy", priority: 0.1 },
     { path: "/terms", priority: 0.1 },

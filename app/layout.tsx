@@ -146,13 +146,13 @@ export default function RootLayout({
               </div>
             </div>
             <div>
-              <div className="mb-3 font-medium text-zinc-200">Portfolio</div>
+              <div className="mb-3 font-medium text-zinc-200">What we make</div>
               {/* Category filters removed while the shop is paused — they all
                   landed on the same coming-soon page. */}
               <ul className="space-y-1 text-zinc-400 md:space-y-2">
                 <li>
                   <Link href="/shop" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
-                    Portfolio
+                    Examples
                   </Link>
                 </li>
                 <li>

@@ -33,7 +33,10 @@ brand yellow at 2.36:1 when it looked fine in a screenshot.
 Two lines, run by **Micah and Emma** in Cullman, Alabama (see `/about`):
 
 - **Custom manufacturing** — laser engraving and 3D printing, commissions only right
-  now. The shop catalog is paused; the 29 product pages are portfolio, not for sale.
+  now. The shop catalog is paused; the 29 product pages are examples, not for sale.
+  **Not all 29 have actually been made** (Micah, 2026-12-22) and the pictures are
+  generated drawings, so never call them past work, a portfolio, or previous
+  commissions.
 - **AI systems** — for local businesses *or* individuals. $75 one-off, $150–$1,250/month.
   Priced deliberately for the Cullman market, which is below national rates.
 

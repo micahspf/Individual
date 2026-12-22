@@ -54,7 +54,7 @@ export default async function ProductPage({
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4);
 
-  // Portfolio examples while the shop is paused. There is no purchasable offer,
+  // Examples while the shop is paused. There is no purchasable offer,
   // so no `offers` block — publishing a price (or a zero) for something nobody
   // can buy would misrepresent the page in search results.
   const productJsonLd = {
@@ -81,7 +81,7 @@ export default async function ProductPage({
       {
         "@type": "ListItem",
         position: 2,
-        name: "Work",
+        name: "Examples",
         item: "https://www.madebyindividual.com/shop",
       },
       {
@@ -110,7 +110,7 @@ export default async function ProductPage({
         </Link>
         <span>/</span>
         <Link href="/shop" className="hover:text-pink-300">
-          Work
+          Examples
         </Link>
         <span>/</span>
         <span className="text-zinc-300">{product.name}</span>
@@ -135,7 +135,7 @@ export default async function ProductPage({
 
           <div className="mb-6">
             <div className="text-lg font-medium text-yellow-300">
-              Example of past work
+              Example of what we make
             </div>
             <p className="mt-1 text-sm text-zinc-400">
               Priced per commission — tell us the details and you get a quote before

@@ -10,7 +10,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 // and lib/cart/ are left in place — re-import them here to bring it back.
 
 const NAV = [
-  { href: "/shop", label: "Portfolio", hide: "sm" },
+  { href: "/shop", label: "Examples", hide: "sm" },
   { href: "/ai", label: "AI", hide: "sm" },
   { href: "/about", label: "About", hide: "md" },
   { href: "/contact", label: "Contact", hide: "md" },
@@ -90,7 +90,7 @@ export default function Header() {
           </Link>
 
           {/* Below sm the whole nav was previously unreachable — this is the
-              only way to Portfolio, AI, About and Contact on a phone. */}
+              only way to Examples, AI, About and Contact on a phone. */}
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}

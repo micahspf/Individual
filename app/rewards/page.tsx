@@ -43,7 +43,7 @@ export default function RewardsPage() {
           </a>
         </div>
         <p className="mt-5 text-sm text-zinc-400">
-          Or see the <Link href="/shop" className="underline underline-offset-4 hover:text-pink-300">portfolio</Link>.
+          Or see some <Link href="/shop" className="underline underline-offset-4 hover:text-pink-300">examples</Link>.
         </p>
       </div>
     </main>
