@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { BOOKING_URL } from "@/lib/booking";
 
 /**
@@ -8,9 +9,11 @@ import { BOOKING_URL } from "@/lib/booking";
  * visitor has scrolled past roughly one screen (the hero), so it never doubles
  * up with the hero's own buttons. Hidden from md up; body gets matching bottom
  * padding in globals.css so the footer is never covered for good.
+ * Not shown on /fit, where each result decides which contact options to offer.
  */
 export default function MobileCallBar() {
   const [show, setShow] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     function onScroll() {
@@ -20,6 +23,8 @@ export default function MobileCallBar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  if (pathname === "/fit") return null;
 
   return (
     <div

@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const INPUT_CLASS =
-  'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-pink-500/50 focus:outline-none';
+  'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-400 focus:border-pink-500/50 focus:outline-none';
 
-type RequestType = 'product' | 'ai' | 'unsure';
+export type RequestType = 'product' | 'ai' | 'unsure';
 
 const REQUEST_TYPES: { value: RequestType; label: string }[] = [
   { value: 'product', label: 'Personalized product' },
@@ -20,16 +20,24 @@ const PLACEHOLDERS: Record<RequestType, string> = {
   unsure: 'Describe what you need and roughly when you need it — we will work out the details.',
 };
 
-export default function RequestForm() {
+export default function RequestForm({
+  initialType = 'product',
+  context = '',
+}: {
+  /** Which option starts selected. */
+  initialType?: RequestType;
+  /** Sent under the visitor's message, e.g. their answers from the fit quiz. */
+  context?: string;
+}) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   /** Honeypot: hidden from people, filled by bots. */
   const [website, setWebsite] = useState('');
   /** When the form first rendered — the API ignores sends under ~2 seconds. */
-  const [renderedAt] = useState(() => Date.now());
+  const [renderedAt] = useState(() => performance.now());
   const [message, setMessage] = useState('');
-  const [requestType, setRequestType] = useState<RequestType>('product');
+  const [requestType, setRequestType] = useState<RequestType>(initialType);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
   /** Direct-contact routes returned by the API when delivery fails. */
@@ -38,6 +46,15 @@ export default function RequestForm() {
     email: string;
     mailto: string;
   } | null>(null);
+
+  // The confirmation is much shorter than the form, so without this the page
+  // collapses under a phone visitor and leaves them looking at the footer.
+  const confirmation = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status !== 'sent') return;
+    confirmation.current?.focus({ preventScroll: true });
+    confirmation.current?.scrollIntoView({ block: 'nearest' });
+  }, [status]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -63,10 +80,10 @@ export default function RequestForm() {
           name,
           email,
           phone,
-          message,
+          message: context ? `${message.trim()}\n\n${context}` : message,
           requestType,
           company_website: website,
-          rendered_at: renderedAt,
+          filled_ms: Math.round(performance.now() - renderedAt),
         }),
       });
 
@@ -92,8 +109,12 @@ export default function RequestForm() {
 
   if (status === 'sent') {
     return (
-      <div className="glass-pink p-8 text-center">
-        <div className="mb-2 text-2xl">✓</div>
+      <div
+        ref={confirmation}
+        tabIndex={-1}
+        className="glass-pink scroll-my-24 p-8 text-center focus:outline-none"
+      >
+        <div className="mb-2 text-2xl" aria-hidden="true">✓</div>
         <p className="font-medium">Request received</p>
         <p className="mt-1 text-sm text-zinc-300">
           We’ll reply with a quote and timeline. Nothing is built or produced until you
@@ -142,7 +163,7 @@ export default function RequestForm() {
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-pink-500/50 focus:outline-none"
+          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-400 focus:border-pink-500/50 focus:outline-none"
           placeholder="Your name"
         />
       </div>
@@ -158,7 +179,7 @@ export default function RequestForm() {
           aria-invalid={status === 'error' && !email.trim() && !phone.trim()}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-pink-500/50 focus:outline-none"
+          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-400 focus:border-pink-500/50 focus:outline-none"
           placeholder="you@email.com"
         />
       </div>
@@ -177,7 +198,7 @@ export default function RequestForm() {
           className={INPUT_CLASS}
           placeholder="256-555-0123"
         />
-        <p id="rf-contact-hint" className="mt-1.5 text-xs text-zinc-500">
+        <p id="rf-contact-hint" className="mt-1.5 text-xs text-zinc-400">
           Email or phone, whichever you prefer. One is enough.
         </p>
       </div>
@@ -205,9 +226,12 @@ export default function RequestForm() {
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-pink-500/50 focus:outline-none"
+          className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-400 focus:border-pink-500/50 focus:outline-none"
           placeholder={PLACEHOLDERS[requestType]}
         />
+        {context && (
+          <p className="mt-1.5 text-xs text-zinc-400">Your quiz answers will be sent too.</p>
+        )}
       </div>
 
       {/* Always rendered so screen readers announce errors as they appear. */}
@@ -238,7 +262,7 @@ export default function RequestForm() {
               Call {fallback.phone}
             </a>
           </div>
-          <p className="mt-3 break-words text-xs text-zinc-500">
+          <p className="mt-3 break-words text-xs text-zinc-400">
             Or write to{' '}
             <a href={`mailto:${fallback.email}`} className="text-pink-300">
               {fallback.email}
@@ -254,7 +278,7 @@ export default function RequestForm() {
       >
         {status === 'sending' ? 'Sending…' : 'Request quote'}
       </button>
-      <p className="text-center text-xs text-zinc-500">
+      <p className="text-center text-xs text-zinc-400">
         Micah or Emma replies within one business day.
       </p>
     </form>

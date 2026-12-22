@@ -6,7 +6,7 @@ import { notifyFounder } from '@/lib/email';
  * Commission and AI project requests from the site request form, plus the
  * footer's shop-reopening signup (requestType "subscribe").
  * Body: { message: string, email?: string, phone?: string, name?: string,
- *         requestType?: string, company_website?: string, rendered_at?: number }
+ *         requestType?: string, company_website?: string, filled_ms?: number }
  * At least one of email or phone is required.
  */
 
@@ -87,15 +87,17 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { email, phone, message, name, requestType, company_website, rendered_at } =
+    const { email, phone, message, name, requestType, company_website, filled_ms } =
       body ?? {};
 
     // Honeypot and timing check: pretend it worked so bots learn nothing.
-    // rendered_at is only sent by the quote form; the footer signup omits it.
+    // filled_ms is only sent by the quote form; the footer signup omits it. It is
+    // measured in the browser because comparing the visitor's clock with ours threw
+    // away real enquiries from anyone whose clock ran a few seconds fast.
     if (typeof company_website === 'string' && company_website.trim()) {
       return NextResponse.json({ ok: true });
     }
-    if (typeof rendered_at === 'number' && Date.now() - rendered_at < MIN_FILL_MS) {
+    if (typeof filled_ms === 'number' && filled_ms < MIN_FILL_MS) {
       return NextResponse.json({ ok: true });
     }
 

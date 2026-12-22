@@ -214,6 +214,12 @@ export default function AIPage() {
               Request a quote
             </Link>
           </p>
+          <p className="mt-2 text-sm text-zinc-400">
+            Not sure you need it?{" "}
+            <Link href="/fit?start=ai" className="underline underline-offset-4 hover:text-pink-300">
+              Take the quick quiz
+            </Link>
+          </p>
         </div>
       </section>
 

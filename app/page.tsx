@@ -182,6 +182,17 @@ export default function HomePage() {
               </span>
             </Link>
           </div>
+
+          <p className="mt-8 text-center text-base text-zinc-400">
+            Not sure we’re right for the job?{" "}
+            {/* Not <Link>, for the same reason as the footer link (app/layout.tsx). */}
+            <a
+              href="/fit"
+              className="text-zinc-100 underline underline-offset-4 hover:text-pink-300"
+            >
+              Take the quick quiz
+            </a>
+          </p>
         </div>
       </section>
       {/* Trust bar */}

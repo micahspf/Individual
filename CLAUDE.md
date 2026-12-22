@@ -45,6 +45,9 @@ per Yang, Kimes & Sessarego (Cornell, 2009): diners shown plain numbers spent ~8
 than with "$" or written-out dollars. Don't "fix" it. Big prices use the headline font
 (`font-display`); the body font draws a slashed zero.
 
+**The fit quiz (`/fit`)** repeats prices, materials, turnaround and what we don't take on.
+All of it is in `lib/fit/quiz.ts`; update that file whenever one of those facts changes.
+
 Public contact is **256-590-6534** and **madebyindividual@gmail.com**. Never put the
 personal address (`micahspf@`) in committed files. `founder@madebyindividual.com` is
 dead — do not reintroduce it.

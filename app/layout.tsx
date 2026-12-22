@@ -190,6 +190,13 @@ export default function RootLayout({
                   </Link>
                 </li>
                 <li>
+                  {/* Not <Link>: after a refresh on a quiz result, the router remembers
+                      that result as /fit and would reopen it. */}
+                  <a href="/fit" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
+                    Are we a fit?
+                  </a>
+                </li>
+                <li>
                   <Link href="/contact" className="inline-flex min-h-11 items-center hover:text-pink-300 md:min-h-0">
                     Contact
                   </Link>
