@@ -102,8 +102,8 @@ export default function HomePage() {
               )}
             </div>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              A tumbler with a name on it, or a system that answers your phone at 7&nbsp;p.m.
-              Nothing here comes off a shelf, and nothing gets built before you have seen
+              A tumbler with a name on it, or a system that texts back when you miss a call at
+              7&nbsp;p.m. Nothing here comes off a shelf, and nothing gets built before you have seen
               the price.
             </p>
           </div>
