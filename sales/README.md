@@ -23,6 +23,9 @@ Priced for this market specifically — Cullman's median household income is $61
 falling, and 80%+ of Alabama small businesses are non-employer firms. The same numbers
 would undersell you in Huntsville.
 
+Setup applies to every monthly plan, for individuals as well as businesses. Customers can
+cancel any month, with no notice period (Micah, 2026-12-23).
+
 On anything a customer sees, write prices **without the "$" sign** ("300 / month",
 "from 75"). It is deliberate: in Cornell's menu study (Yang, Kimes & Sessarego, 2009)
 people shown plain numerals spent about 8% more than those shown "$" or "dollars".
