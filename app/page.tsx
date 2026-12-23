@@ -80,8 +80,8 @@ export default function HomePage() {
               Individually here for you.
             </h1>
             <p className="mt-4 max-w-xl text-lg font-medium leading-snug text-zinc-100 sm:text-xl">
-              Custom laser engraving and 3D printing, and AI systems that answer your
-              missed calls. Made in Cullman.
+              Custom laser engraving and 3D printing, and AI systems that text back
+              your missed calls. Made in Cullman.
             </p>
             <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <a
@@ -102,8 +102,8 @@ export default function HomePage() {
               )}
             </div>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              A tumbler with a name on it, or a system that texts back when you miss a call at
-              7&nbsp;p.m. Nothing here comes off a shelf, and nothing gets built before you have seen
+              A tumbler with a name on it, or a system that gets back to the caller you missed
+              at 7&nbsp;p.m. Nothing here comes off a shelf, and nothing gets built before you have seen
               the price.
             </p>
           </div>

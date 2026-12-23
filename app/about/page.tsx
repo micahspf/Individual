@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   // Root layout applies the "%s · Individual" template
   title: { absolute: "About Individual | Engraving, 3D printing and AI in Cullman, AL" },
   description:
-    "Micah and Emma run Individual in Cullman, AL: custom laser engraving and 3D printing, and AI systems that answer missed calls. Call 256-590-6534.",
+    "Micah and Emma run Individual in Cullman, AL: custom laser engraving and 3D printing, and AI systems that text back missed calls. Call 256-590-6534.",
   alternates: { canonical: "https://www.madebyindividual.com/about" },
 };
 
@@ -15,7 +15,7 @@ export default function AboutPage() {
     "@type": "LocalBusiness",
     name: "Individual",
     description:
-      "Custom laser engraving and 3D printing, and AI systems that answer missed calls. A two-person workshop in Cullman, Alabama.",
+      "Custom laser engraving and 3D printing, and AI systems that text back missed calls. A two-person workshop in Cullman, Alabama.",
     url: "https://www.madebyindividual.com",
     email: "madebyindividual@gmail.com",
     telephone: "+1-256-590-6534",

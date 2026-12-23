@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "FAQ | Individual: engraving, 3D printing and AI in Cullman, AL" },
   description:
-    "Answers on engraving and 3D printing commissions, AI systems that answer missed calls, turnaround and local pickup in Cullman, AL.",
+    "Answers on engraving and 3D printing commissions, AI systems that text back missed calls, turnaround and local pickup in Cullman, AL.",
   alternates: { canonical: "https://www.madebyindividual.com/faq" },
 };
 
